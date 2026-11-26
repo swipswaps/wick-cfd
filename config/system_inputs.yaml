@@ -1,0 +1,61 @@
+project:
+  name: wick-assisted-water-thermosiphon
+  status: blocked_missing_measured_inputs
+  nominal_heat_load_W: 500
+  design_heat_rejection_margin_fraction: 0.50
+  working_fluid: water
+  baseline_mode: passive
+  ehd_enabled_in_baseline: false
+
+geometry:
+  evaporator:
+    length_m: null
+    width_m: null
+    height_m: null
+    wall_thickness_m: null
+    heated_area_m2: null
+    material: null
+  wick:
+    thickness_m: null
+    porosity: null
+    effective_pore_radius_m: null
+    permeability_m2: null
+    forchheimer_coefficient_1_per_m: null
+    contact_angle_deg: null
+    material: null
+  vapor_line:
+    length_m: null
+    inner_diameter_m: null
+    fittings_and_bends: null
+  condenser:
+    length_m: null
+    flow_area_m2: null
+    wall_thickness_m: null
+    material: null
+    external_area_m2: null
+  liquid_return:
+    length_m: null
+    inner_diameter_m: null
+    elevation_difference_m: null
+  reservoir:
+    internal_volume_m3: null
+    initial_charge_mass_kg: null
+    initial_fill_fraction: null
+
+operating_conditions:
+  heater_power_W: null
+  initial_temperature_K: null
+  initial_absolute_pressure_Pa: null
+  condenser_sink_inlet_temperature_K: null
+  condenser_sink_mass_flow_kg_s: null
+  ambient_temperature_K: null
+  gravity_vector_m_s2: [0.0, 0.0, -9.80665]
+  noncondensable_gas_mass_fraction: null
+
+provenance:
+  rule: every_non_null_input_requires_units_and_source
+  allowed_sources:
+    - measured
+    - manufacturer_specification
+    - independently_calculated
+    - approved_design_assumption

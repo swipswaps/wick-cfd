@@ -1,0 +1,18 @@
+fluid: water
+property_basis: approximate screening values only
+reference_state:
+  saturation_temperature_C: 60
+  saturation_pressure_absolute_kPa: 19.95
+  latent_heat_vaporization_kJ_kg: 2358
+  saturated_liquid_density_kg_m3: 983
+  saturated_vapor_density_kg_m3: 0.130
+  liquid_dynamic_viscosity_mPa_s: 0.466
+  liquid_thermal_conductivity_W_m_K: 0.653
+  liquid_specific_heat_kJ_kg_K: 4.18
+  surface_tension_N_m: 0.0662
+screening_warning: >
+  Rounded approximate values. Replace with temperature- and pressure-consistent
+  IAPWS-IF97 values for final simulation and uncertainty analysis.
+sources:
+  - https://www.iapws.org/relguide/IF97-Rev.html
+  - https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wick-assisted thermosiphon engineering and OpenFOAM CFD research">
+<title>Wick CFD — Thermosiphon Research</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1a2935;--line:#385064;--ink:#edf4f8;--muted:#b5c6d1;--accent:#75c9d1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:2rem 1.2rem 4rem}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,6vw,3.5rem)}h2{margin-top:0}
+p,li{color:var(--muted)}a{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem;margin:1rem 0}
+.status{padding:.8rem;border-left:4px solid var(--accent);background:#172630}
+button,input{font:inherit;padding:.65rem .8rem;border-radius:7px;border:1px solid var(--line)}
+button{background:#24505b;color:white;cursor:pointer}input{background:#101820;color:var(--ink);width:8rem}
+code{overflow-wrap:anywhere}.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>ENGINEERING RESEARCH / PASSIVE-FIRST TWO-PHASE COOLING</p>
+<h1>Wick-assisted thermosiphon</h1>
+<p>Engineering specification, analytical screening, and component-level OpenFOAM benchmark.</p>
+<div class="status"><strong>Project status:</strong> full-system CFD is blocked pending measured geometry, wick properties, and operating boundary conditions. No complete-system CFD result is claimed.</div>
+</header>
+<div class="grid">
+<section><h2>Design point</h2><p>Nominal thermal load: <strong>500 W</strong>.</p><p>Working fluid: water.</p><p>Baseline: passive gravity-assisted return.</p></section>
+<section><h2>Model hierarchy</h2><p>Analytical screening → wall-boiling component benchmark → complete-system case → experimental validation.</p></section>
+</div>
+<section>
+<h2>Local API connection</h2>
+<p>The optional local service performs latent-heat screening only. It is not an OpenFOAM solver. A browser may require explicit local-network permission for a GitHub Pages page to contact loopback.</p>
+<button id="connect">Connect to local API</button>
+<p id="api-status" role="status">Not connected. No network request has been made.</p>
+<div>
+<label for="heat">Heat input (W)</label>
+<input id="heat" type="number" min="1" max="5000" value="500">
+<button id="calculate">Calculate screening</button>
+</div>
+<pre id="result" aria-live="polite"></pre>
+</section>
+<section>
+<h2>Repository documents</h2>
+<ul>
+<li><a href="https://github.com/swipswaps/wick-cfd/blob/main/docs/ENGINEERING_MODEL.md">Engineering model</a></li>
+<li><a href="https://github.com/swipswaps/wick-cfd/blob/main/docs/SYSTEM_CASE_SPEC.md">Full-system case specification</a></li>
+<li><a href="https://github.com/swipswaps/wick-cfd/blob/main/docs/NUMERICAL_METHOD.md">Numerical method and convergence</a></li>
+<li><a href="https://github.com/swipswaps/wick-cfd/blob/main/docs/VALIDATION_PLAN.md">Validation plan</a></li>
+<li><a href="https://github.com/swipswaps/wick-cfd/blob/main/config/system_inputs.yaml">Required system inputs</a></li>
+</ul>
+</section>
+<p class="small">Safety: a 60 °C water system is near 20 kPa absolute pressure. Do not operate an unqualified vacuum/pressure vessel.</p>
+</main>
+<script>
+const apiBase = "http://127.0.0.1:8766";
+const statusNode = document.getElementById("api-status");
+const resultNode = document.getElementById("result");
+let connected = false;
+
+document.getElementById("connect").addEventListener("click", async () => {
+  statusNode.textContent = "Requesting local API connection…";
+  try {
+    const response = await fetch(apiBase + "/health", {cache:"no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    connected = data.status === "ok";
+    statusNode.textContent = connected
+      ? "Connected. Service confirms analytical screening only."
+      : "Unexpected API response.";
+  } catch (error) {
+    connected = false;
+    statusNode.textContent = "Connection failed or browser local-network permission was denied: " + error.message;
+  }
+});
+
+document.getElementById("calculate").addEventListener("click", async () => {
+  if (!connected) {
+    resultNode.textContent = "Connect to the local API first.";
+    return;
+  }
+  const heat = Number(document.getElementById("heat").value);
+  try {
+    const response = await fetch(apiBase + "/screening?heat_w=" + encodeURIComponent(heat), {cache:"no-store"});
+    const data = await response.json();
+    if (!response.ok) throw new Error(JSON.stringify(data));
+    resultNode.textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    resultNode.textContent = "Screening request failed: " + error.message;
+  }
+});
+</script>
+</body>
+</html>

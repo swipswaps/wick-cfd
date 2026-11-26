@@ -1,0 +1,28 @@
+status: specification_only_full_system_geometry_missing
+mesh_levels:
+  - coarse
+  - medium
+  - fine
+target_refinement_ratio: 1.5
+regions:
+  - evaporator_fluid
+  - evaporator_wall
+  - wick_porous_region
+  - vapor_riser
+  - condenser_fluid
+  - condenser_wall
+  - liquid_return
+requirements:
+  preserve_topology_between_levels: true
+  report_cells_by_region: true
+  report_min_max_cell_volume: true
+  report_non_orthogonality: true
+  report_skewness: true
+  report_aspect_ratio: true
+  report_wall_normal_resolution: true
+  y_plus: derive_from_selected_wall_and_turbulence_models
+  interface_resolution: derive_from_selected_multiphase_formulation
+acceptance:
+  finest_mesh_integral_output_change_percent: 2.0
+  use_gci_or_documented_discretization_uncertainty: true
+  mesh_quality_check_required: true

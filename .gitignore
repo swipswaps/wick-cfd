@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local configuration and runtime
+.env
+*.log
+*.sqlite3
+*.db
+
+# OpenFOAM generated output
+openfoam/**/processor*/
+openfoam/**/postProcessing/
+openfoam/**/VTK/
+openfoam/**/constant/polyMesh/
+openfoam/**/[0-9]*/
+openfoam/**/uniform/
+openfoam/**/log.*
+openfoam/**/core
+
+# Local build evidence and backups
+.build-evidence/
